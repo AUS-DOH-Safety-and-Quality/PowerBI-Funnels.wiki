@@ -2,7 +2,7 @@
 
 ## The Visual Class
 
-The visual itself is defined in a `visual.ts` file at the root of the package directory. PowerBI custom visuals use an object-oriented in Typescript for their definition, see this Wiki page for an introduction to the object-oriented approach in Typescript. 
+The visual itself is defined in a `visual.ts` file at the root of the package directory. PowerBI custom visuals use an object-oriented approach in Typescript for their definition, see this Wiki page for an introduction to the object-oriented approach in Typescript. 
 
 The Custom Visuals API defines a base object type (class) for a custom visual (`IVisual`). Defining custom visuals then requires specifying an implementation of this base class, with three required methods (functions):
 
@@ -10,9 +10,15 @@ The Custom Visuals API defines a base object type (class) for a custom visual (`
  - `update`
  - `enumerateObjectInstances`
 
-A minimal 'skeleton' of a custom visual in Typescript looks like the following:
+A minimal 'skeleton' of a custom visual in Typescript looks like the following (note that `import` statements are used to introduce type and function definitions from other packages/files):
 
 ```ts
+import powerbi from "powerbi-visuals-api";
+import IVisual = powerbi.extensibility.IVisual;
+import VisualConstructorOptions = powerbi.extensibility.visual.VisualConstructorOptions;
+import VisualUpdateOptions = powerbi.extensibility.visual.VisualUpdateOptions;
+import EnumerateVisualObjectInstancesOptions = powerbi.EnumerateVisualObjectInstancesOptions;
+
 export class Visual implements IVisual {
 
   constructor(options: VisualConstructorOptions) {
