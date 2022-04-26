@@ -28,3 +28,8 @@ As discussed in the object-oriented primer wiki page, the `constructor` is a spe
 
 ### `update()`
 
+The `update()` method is run on every update or change to the visual (e.g., adding/removing data, resizing the plot, highlighting data on other visuals). The `options` object passed to the `update()` function contains all of the user-provided data, and is used to extract the input data and display a plot/visual. Whenever a change to the visual is made, the `update()` function is called again to operate on the newly changed input data and draw the plot within the newly sized plotting area.
+
+### `enumerateObjectInstances()`
+
+The final required method is `enumerateObjectInstances()`, this method is used to expose the settings specified in the `capabilities.json` file to PowerBI for rendering.
