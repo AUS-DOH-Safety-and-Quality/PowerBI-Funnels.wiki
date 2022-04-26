@@ -43,7 +43,164 @@ let c: number = addOne(a); // b = 2 BUT c = 6
 
 Because the first call to `addOne(a)` had overwritten the global value of `a`, the second call returns a completely different value to the first. 
 
-Note that there are many other facets of functional programming, see this web page for a more thorough coverage.
+Note that there are many other facets of functional programming, see this web page for a more thorough coverage: https://www.educative.io/blog/what-is-functional-programming-python-js-java
 
-## Object-Oriented Programming
+## Object-Oriented Programming (OOP)
+
+Where functional programming uses standalone functions which depend only the variables passed to them, OOP uses 'objects' which are collections of functions and variables which can depend on each other.
+
+You can think of these objects as essentially being separate environments to operate in. The variables and functions in one object can access and modify each other, but they cannot modify the variables/functions of another object unless specifically directed to.
+
+### Object-Oriented Programming in Typescript
+
+OOP is implemented in Typescript using a `class`. First, we need to define the class:
+
+```ts
+class myObjectType {
+
+}
+```
+
+This defines a new (empty) type of object called `myObjectType`. Note that this just defines the name and properties of the object, it doesn't create it. To create a new instance of `myObjectType` we use the `new` keyword:
+
+```ts
+let myObj = new myObjectType();
+```
+
+Note the newly created object `myObj` is empty, because the object type has not defined any properties.
+
+There are three (main) components of a `class` in Typescript:
+
+ - Members
+ - Methods
+ - Constructors
+
+#### Members
+
+Class members are the variables (data) that a given object contains. These can be of any type or any combination of types. For example:
+
+```ts
+class myObject {
+  a: number
+  b: string
+}
+```
+
+We've now defined that any objects of type `myObject` should contain the variables `a` and `b`. We can now create a new object and assign values to those variables:
+
+```ts
+let myObj = new myObject();
+myObj.a = 1.0;
+myObj.b = "input";
+```
+
+This has now created a new object and updated the variables within it.
+
+#### Methods
+
+Class methods are functions which are contained by the object:
+
+```ts
+class myObject {
+  a: number
+  b: string
+  
+  fun1(x: number): number {
+    return x + 1;
+  }
+}
+```
+
+These can be used like regular functions, but we have to specify that the implementation exists within the specific object:
+
+```ts
+let myObj = new myObject();
+myObj.a = 1.0;
+myObj.b = "input";
+
+let c: number = myObj.fun1(1.0); // c is now equal to 2
+```
+
+These methods can also be defined to access the members of the class:
+```ts
+class myObject {
+  a: number
+  b: string
+  
+  addToA(x: number): number {
+    return x + this.a;
+  }
+}
+```
+
+```ts
+let myObj = new myObject();
+myObj.a = 2.0;
+myObj.b = "input";
+
+let c: number = myObj.addToA(1.0); // c is now equal to 3
+```
+
+The `this.` prefix specifies that the item of interest (`a`) is defined within the current class. This can be used to access both members and other methods, for example:
+
+```ts
+class myObject {
+  a: number
+  b: string
+
+  squareA(): number {
+    return this.a * this.a
+  }
+  
+  addToASquared(x: number): number {
+    return x + this.squareA();
+  }
+}
+```
+
+Now when `addToASquared()` is called, it will then access the other method `squareA` to retrieve and square `a`:
+
+```ts
+let myObj = new myObject();
+myObj.a = 2.0;
+myObj.b = "input";
+
+let c: number = myObj.addToASquared(1.0); // c is now equal to 5
+```
+
+These methods can also update the stored values in the object:
+
+```ts
+class myObject {
+  a: number
+  b: string
+
+  squareA(): number {
+    return this.a * this.a
+  }
+  
+  addToASquared(x: number): number {
+    return x + this.squareA();
+  }
+
+  // 'void' return type specifies that
+  // no values should be returned
+  appendToB(x: string): void {
+    // Javascript uses the '+' operator
+    // to join strings
+    this.b = this.b + x;
+  }
+}
+```
+
+```ts
+let myObj = new myObject();
+myObj.b = "input";
+
+myObj.appendToB(" data");
+console.log(myObj.b) // returns "input data"
+```
+
+#### Constructors
+
 
