@@ -6,9 +6,9 @@ The visual itself is defined in a `visual.ts` file at the root of the package di
 
 The Custom Visuals API defines a base object type (class) for a custom visual (`IVisual`). Defining custom visuals then requires specifying an implementation of this base class, with three required methods (functions):
 
--`constructor`
--`update`
--`enumerateObjectInstances`
+ - `constructor`
+ - `update`
+ - `enumerateObjectInstances`
 
 A minimal 'skeleton' of a custom visual in Typescript looks like the following:
 
