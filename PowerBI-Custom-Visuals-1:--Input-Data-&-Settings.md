@@ -1,4 +1,4 @@
-# Structure of a Custom Visual 1
+# Structure of a Custom Visual: 1
 
 ## Input Data & Settings
 
