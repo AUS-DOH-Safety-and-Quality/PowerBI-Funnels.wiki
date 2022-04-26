@@ -1,0 +1,30 @@
+# Structure of a Custom Visual: 2
+
+## The Visual Class
+
+The visual itself is defined in a `visual.ts` file at the root of the package directory. PowerBI custom visuals use an object-oriented in Typescript for their definition, see this Wiki page for an introduction to the object-oriented approach in Typescript. 
+
+The Custom Visuals API defines a base object type (class) for a custom visual (`IVisual`). Defining custom visuals then requires specifying an implementation of this base class, with three required methods (functions):
+
+-`constructor`
+-`update`
+-`enumerateObjectInstances`
+
+A minimal 'skeleton' of a custom visual in Typescript looks like the following:
+
+```ts
+export class Visual implements IVisual {
+  constructor(options: VisualConstructorOptions) { };
+  update(options: VisualUpdateOptions) { };
+  enumerateObjectInstances(options: EnumerateVisualObjectInstancesOptions) { };
+}
+```
+
+Note that these functions are each defined as taking an input argument called `options`. This is implicitly passed to the visual from PowerBI, and contains all of the user-provided data and settings. These `options` objects slightly differ between the functions, because each function has a distinct purpose.
+
+### `constructor()`
+
+As discussed in the object-oriented primer wiki page, the `constructor` is a special function for a class which defines how its members/values will be initialised when the object is created. The `constructor()` for a custom visual is used to initialise the plotting area and objects which will later be updated with the plotted content itself. This `constructor()` call is only run once (when the visual is first added to a report page), with all of actual calculation and plotting handled by the `update()` function.
+
+### `update()`
+
