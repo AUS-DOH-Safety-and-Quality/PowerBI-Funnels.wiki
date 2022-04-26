@@ -14,9 +14,15 @@ A minimal 'skeleton' of a custom visual in Typescript looks like the following:
 
 ```ts
 export class Visual implements IVisual {
-  constructor(options: VisualConstructorOptions) { };
-  update(options: VisualUpdateOptions) { };
-  enumerateObjectInstances(options: EnumerateVisualObjectInstancesOptions) { };
+
+  constructor(options: VisualConstructorOptions) {
+  };
+
+  update(options: VisualUpdateOptions) {
+  };
+
+  enumerateObjectInstances(options: EnumerateVisualObjectInstancesOptions) {
+  };
 }
 ```
 
