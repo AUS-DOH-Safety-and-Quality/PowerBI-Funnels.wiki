@@ -203,4 +203,81 @@ console.log(myObj.b) // returns "input data"
 
 #### Constructors
 
-The
+The final component to cover is the constructor. This determines how the members (variables) of the class are initialised when a new object is created. 
+
+In previous examples, when creating a new object using `new myObject()`, the members of the resulting object have no values (i.e., `a` and `b` are empty). By defining a constructor of the class, we can specify how the members should be initialised:
+
+```ts
+class myObject {
+  a: number
+  b: string
+
+  squareA(): number {
+    return this.a * this.a
+  }
+  
+  addToASquared(x: number): number {
+    return x + this.squareA();
+  }
+
+  // 'void' return type specifies that
+  // no values should be returned
+  appendToB(x: string): void {
+    // Javascript uses the '+' operator
+    // to join strings
+    this.b = this.b + x;
+  }
+
+  constructor() {
+    this.a = 2.0;
+    this.b = "input";
+  }
+}
+```
+
+And now these values will be set when the object is first created:
+```ts
+let myObj = new myObject();
+
+console.log(myObj.a) // prints 2
+console.log(myObj.b) // prints "input"
+```
+
+Rather than always initialising the object members to these same values, we can instead specify that the constructor takes arguments that should be used to initialise the members:
+
+```ts
+class myObject {
+  a: number
+  b: string
+
+  squareA(): number {
+    return this.a * this.a
+  }
+  
+  addToASquared(x: number): number {
+    return x + this.squareA();
+  }
+
+  // 'void' return type specifies that
+  // no values should be returned
+  appendToB(x: string): void {
+    // Javascript uses the '+' operator
+    // to join strings
+    this.b = this.b + x;
+  }
+
+  constructor(a_arg: number, b_arg: string) {
+    this.a = a_arg;
+    this.b = b_arg;
+  }
+}
+```
+
+Now we can create the object and specify what values its members should be initialised to:
+
+```ts
+let myObj = new myObject(2, "input");
+
+console.log(myObj.a) // prints 2
+console.log(myObj.b) // prints "input"
+```
